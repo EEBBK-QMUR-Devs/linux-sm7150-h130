@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodically ensure WLAN is up
+
+[Timer]
+OnBootSec=90s
+OnUnitActiveSec=120s
+Unit=wifi-reload.service
+
+[Install]
+WantedBy=timers.target

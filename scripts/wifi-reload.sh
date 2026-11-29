@@ -31,6 +31,13 @@ for i in $(seq 1 5); do
     sleep 6
 done
 
+# 3b. if wld0 exists but has no carrier, bounce the link once
+if [ -e /sys/class/net/wld0 ]; then
+    if ! ip link show wld0 | grep -q "state UP"; then
+        ip link set wld0 up 2>/dev/null
+    fi
+fi
+
 # 4. connect if NetworkManager did not (fixed landscape setup uses CMCC-wld0)
 if [ -e /sys/class/net/wld0 ] && command -v nmcli >/dev/null 2>&1; then
     case "$(nmcli -t -f GENERAL.STATE dev show wld0 2>/dev/null)" in
